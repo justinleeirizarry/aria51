@@ -1,8 +1,8 @@
 /**
  * Integration Tests - Screen Reader Navigation
  *
- * Tests simulated screen reader navigation using Playwright's accessibility
- * snapshot API and DOM queries. Validates landmark detection, heading structure,
+ * Tests simulated screen reader navigation using the accessibility tree
+ * (read over CDP) and DOM queries. Validates landmark detection, heading structure,
  * skip links, and keyboard navigation patterns.
  *
  * Uses a local Playwright browser (no Stagehand/Browserbase required)
@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { chromium, type Browser, type Page } from 'playwright';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { getAccessibilityTree } from '../../packages/core/src/utils/accessibility-tree.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -116,7 +117,8 @@ describe('Screen Reader Navigation', () => {
         page = await context.newPage();
         await page.goto(FIXTURE_URL, { waitUntil: 'networkidle' });
         await new Promise(resolve => setTimeout(resolve, 500));
-        snapshot = (await page.accessibility.snapshot()) as SnapshotNode;
+        // page.accessibility was removed in Playwright 1.62; use the CDP-backed equivalent.
+        snapshot = (await getAccessibilityTree(page)) as unknown as SnapshotNode;
     }, 30000);
 
     afterAll(async () => {
