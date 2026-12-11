@@ -5,6 +5,32 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Removed `ai` and `@ai-sdk/openai` from `aria51` and `@aria51/mcp`. Neither was
+  imported, and they pulled vulnerable `undici` 5 and `@fastify/busboy` into
+  every install.
+- `@modelcontextprotocol/sdk` raised to `^1.32.2`. This fixes CVE-2025-66414
+  (DNS rebinding protection off by default), CVE-2026-25536 (cross-client data
+  leak), CVE-2026-0621, CVE-2026-104850, CVE-2026-111768 and related advisories.
+- `zod` upgraded to 4 (CVE-2023-54404 has no fix on the 3.x line).
+- `effect` raised to `^3.22.6` (CVE-2026-32887, CVE-2026-121707).
+- `@browserbasehq/stagehand` raised to `^3.7.5`, and the stale
+  `@anthropic-ai/sdk` override left from the removed `@aria51/agent` package
+  was dropped.
+- Dev tooling: vitest `^4.1.12` (CVE-2026-47429 and others), esbuild `^0.28`.
+
+Remaining: `undici` 5 / `@fastify/busboy` reach users through Stagehand 3's
+AI SDK. Clearing them needs the Stagehand 4 migration.
+
+### Changed
+
+- **Node.js `^20.19.0 || >=22.12.0` is now required**, which is what Stagehand
+  3.7 already needed. The previous `>=18` claim was inaccurate.
+- Playwright 1.66 and axe-core 4.14 are now the minimum versions.
+
 ## [0.2.1] — 2026-08-30
 
 ### Fixed
