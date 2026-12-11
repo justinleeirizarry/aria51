@@ -28,11 +28,11 @@
     "author": "Justin Irizarry",
     "license": "MIT",
     "devDependencies": {
-        "@vitest/coverage-v8": "^4.0.13",
-        "@vitest/ui": "^4.0.13",
-        "tsx": "^4.19.0",
-        "typescript": "^5.3.0",
-        "vitest": "^4.0.13"
+        "@vitest/coverage-v8": "^4.1.12",
+        "@vitest/ui": "^4.1.12",
+        "tsx": "^4.23.15",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.12"
     },
     "engines": {
         "node": ">=18.0.0",

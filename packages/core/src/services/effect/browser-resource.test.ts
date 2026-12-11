@@ -11,6 +11,13 @@ import {
 import * as configModule from '../../config/index.js';
 
 // Mock Playwright
+// Never run a real `npx playwright install` from unit tests: make auto-install fail fast.
+vi.mock('child_process', () => ({
+    execSync: vi.fn(() => {
+        throw new Error('auto-install disabled in tests');
+    }),
+}));
+
 vi.mock('playwright', () => ({
     chromium: { launch: vi.fn() },
     firefox: { launch: vi.fn() },
