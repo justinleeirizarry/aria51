@@ -173,7 +173,7 @@ pnpm --filter @aria51/core build
 pnpm --filter @aria51/core test
 ```
 
-**Requirements:** Node.js 18+, pnpm 8+, Playwright browsers (`npx playwright install chromium`)
+**Requirements:** Node.js 20.19+ or 22.12+, pnpm 8+, Playwright browsers (`npx playwright install chromium`)
 
 ## Built With
 

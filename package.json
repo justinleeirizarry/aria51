@@ -2,7 +2,7 @@
     "name": "aria51-monorepo",
     "version": "0.1.0",
     "private": true,
-    "description": "Accessibility testing platform — axe-core, keyboard navigation, WCAG 2.2 checks, screen reader simulation, and AI-powered auditing",
+    "description": "Accessibility testing platform \u2014 axe-core, keyboard navigation, WCAG 2.2 checks, screen reader simulation, and AI-powered auditing",
     "type": "module",
     "scripts": {
         "build": "pnpm --filter @aria51/core build && pnpm --filter @aria51/ai-auditor build && pnpm --filter aria51 --filter @aria51/mcp build",
@@ -35,13 +35,8 @@
         "vitest": "^4.1.12"
     },
     "engines": {
-        "node": ">=18.0.0",
+        "node": "^20.19.0 || >=22.12.0",
         "pnpm": ">=8.0.0"
     },
-    "packageManager": "pnpm@8.15.0",
-    "pnpm": {
-        "overrides": {
-            "@anthropic-ai/sdk": "^0.80.0"
-        }
-    }
+    "packageManager": "pnpm@8.15.0"
 }

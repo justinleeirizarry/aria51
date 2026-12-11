@@ -77,9 +77,9 @@ export const frameworkConfigSchema = z.object({
  * Complete scanner configuration schema
  */
 export const scannerConfigSchema = z.object({
-    browser: browserConfigSchema.default({}),
-    scan: scanConfigSchema.default({}),
-    framework: frameworkConfigSchema.default({}),
+    browser: browserConfigSchema.prefault({}),
+    scan: scanConfigSchema.prefault({}),
+    framework: frameworkConfigSchema.prefault({}),
 });
 
 /**
@@ -141,7 +141,7 @@ export function parseConfig(config: unknown): ScannerConfigSchema {
  * @returns Array of error message strings
  */
 export function formatConfigErrors(errors: z.ZodError): string[] {
-    return errors.errors.map((err) => {
+    return errors.issues.map((err) => {
         const path = err.path.join('.');
         return path ? `${path}: ${err.message}` : err.message;
     });
