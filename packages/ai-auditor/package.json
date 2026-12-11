@@ -40,14 +40,14 @@
     },
     "dependencies": {
         "@aria51/core": "workspace:*",
-        "@browserbasehq/stagehand": "^3.0.3",
-        "@browserbasehq/sdk": "^2.0.0",
-        "effect": "^3.19.15",
-        "zod": "^3.22.0"
+        "@browserbasehq/sdk": "^2.30.0",
+        "@browserbasehq/stagehand": "^3.7.5",
+        "effect": "^3.22.6",
+        "zod": "^3.25.76"
     },
     "devDependencies": {
-        "@types/node": "^20.10.0",
-        "typescript": "^5.3.0",
-        "vitest": "^4.0.13"
+        "@types/node": "^20.19.43",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.12"
     }
 }
